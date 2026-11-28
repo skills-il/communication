@@ -89,6 +89,7 @@ python scripts/send_sms.py --estimate \
 | InforUMobile | Marketing, bulk campaigns | REST JSON | Package-based, quote required |
 | SMS4Free | Startups, dev/test | REST JSON | Package-based, free trial allowance on signup |
 | ActiveTrail | Marketing automation | REST | SMS campaigns inside its marketing platform |
+| Otipi | Developers and AI-built apps, OTP | REST JSON, managed OTP (send/verify), Supabase Send SMS hook, MCP server | Published monthly plans in ILS, from 49 ILS for 500 SMS; free test key |
 | Twilio | Global apps targeting +972 | REST | Published per-segment rate, see below |
 | Vonage | Multi-region apps | REST | Volume pricing |
 | Bird | Multi-channel | REST | Volume pricing |
@@ -159,6 +160,7 @@ The providers disagree on both the recipient format and what "success" looks lik
 | InforU | Local, `0541234567` (the only form its SMS examples show) | `StatusId` 1 |
 | SMS4Free | `05XXXXXXXX`, `9725XXXXXXXX` or `+9725XXXXXXXX` | `status` greater than 0 (the recipient count) |
 | 019 SMS | `5xxxxxxx` or `05xxxxxxx` | `status` 0 |
+| Otipi | E.164, `+972501234567` (Israeli mobiles only) | HTTP 202, `status` `queued` (`/v1/otp/send`: HTTP 201) |
 | Twilio | E.164, `+972541234567` | HTTP 201 |
 
 **Twilio:** standard Programmable Messaging. Israel has operational rules that silently swallow traffic if ignored, listed under Gotchas.
@@ -170,6 +172,7 @@ There is no delivery-status flag in the bundled script; delivery status is a sep
 - InforU: poll https://capi.inforu.co.il/api/v2/PullData with a `Data.Type` of `DeliveryNotificationSMS` and a batch size, or have InforU push each report to your own URL by setting `Settings.DeliveryNotificationUrl` on the send.
 - SMS4Free: pass `returnUrl` and `usermsgid` on the send; SMS4Free then POSTs `to`, `status` and `msgId` form-encoded to that URL. Common statuses: 1 delivered, 5 not delivered, 6 kosher number.
 - 019 SMS: see the API documentation linked above.
+- Otipi: set a webhook address in the dashboard to receive `message.sent`, `message.delivered` and `message.failed` events, or poll `GET /v1/messages/:id`.
 - Twilio: a `StatusCallback` webhook on the message.
 
 ### Step 6: OTP Hardening
@@ -247,6 +250,8 @@ Result: a campaign checked against the Chok HaSpam and Privacy Law items in Step
 - SMS4Free API overview: https://www.sms4free.co.il/SMSByAPI.html
 - SMS4Free developer documentation (status codes, DLR webhook): https://www.sms4free.co.il/docs/otp-api.html
 - ActiveTrail SMS: https://www.activetrail.co.il/
+- Otipi API summary for developers and AI agents: https://otipi.co.il/llms.txt
+- Otipi full API reference: https://otipi.co.il/llms-full.txt
 - Twilio Israel SMS guidelines: https://www.twilio.com/en-us/guidelines/il/sms
 - Twilio Israel SMS pricing: https://www.twilio.com/en-us/sms/pricing/il
 - Twilio Israel and Palestine prefix geo-permission update: https://www.twilio.com/en-us/changelog/programmable-sms-geo-permissions-israel-and-palestine-prefix-update

@@ -89,6 +89,7 @@ python scripts/send_sms.py --estimate \
 | InforUMobile | קמפיינים שיווקיים, המוני | REST JSON | לפי חבילה, דורש הצעת מחיר |
 | SMS4Free | סטארטאפים, פיתוח | REST JSON | לפי חבילה, עם מכסת התנסות בהרשמה |
 | ActiveTrail | אוטומציות שיווק | REST | קמפייני SMS בתוך פלטפורמת השיווק שלה |
+| Otipi (אוטיפי) | מפתחים ואפליקציות שנבנו עם AI, OTP | REST JSON, OTP מנוהל (שליחה ובדיקה), hook של Send SMS ל-Supabase, שרת MCP | תוכניות חודשיות מפורסמות בשקלים, מ-49 ₪ ל-500 SMS; מפתח בדיקה חינמי |
 | Twilio | אפליקציות גלובליות שמכוונות ל-+972 | REST | תעריף מפורסם לסגמנט, ראו למטה |
 | Vonage | אפליקציות מולטי-אזוריות | REST | תמחור לפי נפח |
 | Bird | רב-ערוצי | REST | תמחור לפי נפח |
@@ -159,6 +160,7 @@ def send_sms_inforu(to: str, message: str, sender: str) -> dict:
 | InforU | מקומי, `0541234567` (הפורמט היחיד בדוגמאות ה-SMS שלה) | `StatusId` 1 |
 | SMS4Free | `05XXXXXXXX`, `9725XXXXXXXX` או `+9725XXXXXXXX` | `status` גדול מ-0 (מספר הנמענים) |
 | 019 SMS | `5xxxxxxx` או `05xxxxxxx` | `status` 0 |
+| Otipi | E.164, `+972501234567` (ניידים ישראליים בלבד) | HTTP 202, `status` `queued` (ב-`/v1/otp/send`: HTTP 201) |
 | Twilio | E.164, `+972541234567` | HTTP 201 |
 
 **ספק Twilio:** שירות Programmable Messaging סטנדרטי. לישראל יש כללים תפעוליים שבולעים תעבורה בשקט אם מתעלמים מהם, והם מפורטים במלכודות.
@@ -170,6 +172,7 @@ def send_sms_inforu(to: str, message: str, sender: str) -> dict:
 - אצל InforU: תשאלו במחזוריות (polling) את https://capi.inforu.co.il/api/v2/PullData עם `Data.Type` בערך `DeliveryNotificationSMS` וגודל אצווה, או תבקשו מ-InforU לדחוף כל דוח לכתובת שלכם באמצעות `Settings.DeliveryNotificationUrl` בבקשת השליחה.
 - אצל SMS4Free: תעבירו `returnUrl` ו-`usermsgid` בבקשת השליחה; SMS4Free שולחת אז POST בקידוד טופס עם `to`, `status` ו-`msgId` לכתובת הזו. סטטוסים נפוצים: 1 נמסר, 5 לא נמסר, 6 מספר כשר.
 - אצל 019 SMS: ראו את תיעוד ה-API המקושר למעלה.
+- אצל Otipi: תגדירו כתובת webhook בלוח הבקרה כדי לקבל אירועי `message.sent`, `message.delivered` ו-`message.failed`, או תשאלו את `GET /v1/messages/:id`.
 - אצל Twilio: webhook מסוג `StatusCallback` על ההודעה.
 
 ### שלב 6: הקשחת OTP
@@ -247,6 +250,8 @@ def send_sms_inforu(to: str, message: str, sender: str) -> dict:
 - סקירת ה-API של SMS4Free: https://www.sms4free.co.il/SMSByAPI.html
 - תיעוד המפתחים של SMS4Free (קודי סטטוס, webhook לדוחות מסירה): https://www.sms4free.co.il/docs/otp-api.html
 - שירותי SMS של ActiveTrail: https://www.activetrail.co.il/
+- סיכום ה-API של Otipi למפתחים ולסוכני AI: https://otipi.co.il/llms.txt
+- תיעוד ה-API המלא של Otipi: https://otipi.co.il/llms-full.txt
 - הנחיות Twilio לישראל: https://www.twilio.com/en-us/guidelines/il/sms
 - תמחור Twilio לישראל: https://www.twilio.com/en-us/sms/pricing/il
 - עדכון הרשאות geo של Twilio לקידומות ישראל ופלסטין: https://www.twilio.com/en-us/changelog/programmable-sms-geo-permissions-israel-and-palestine-prefix-update
