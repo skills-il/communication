@@ -868,6 +868,94 @@
       ]
     },
     {
+      "claim_id": "otipi-plans-ils",
+      "claim": "Otipi publishes monthly SMS plans priced in Israeli shekels, the smallest being 500 SMS for 49 ILS.",
+      "source_url": "https://otipi.co.il/llms.txt",
+      "raw_snippet": "Monthly plans in shekels: SMS 500 for 49 ILS",
+      "fetched_at": "2026-11-28T00:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md"
+      ]
+    },
+    {
+      "claim_id": "otipi-managed-otp",
+      "claim": "Otipi offers managed OTP: one call sends the code and a second call verifies it.",
+      "source_url": "https://otipi.co.il/llms.txt",
+      "raw_snippet": "Login codes in two calls: `POST /v1/otp/send` (by SMS, or by email with `\"channel\": \"email\"`) then `POST /v1/otp/verify`.",
+      "fetched_at": "2026-11-28T00:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md"
+      ]
+    },
+    {
+      "claim_id": "otipi-supabase-hook",
+      "claim": "Otipi can be connected to Supabase Auth as an HTTP Send SMS hook.",
+      "source_url": "https://otipi.co.il/llms.txt",
+      "raw_snippet": "in Authentication > Hooks add a Send SMS hook and a Send Email hook of the HTTP type",
+      "fetched_at": "2026-11-28T00:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md"
+      ]
+    },
+    {
+      "claim_id": "otipi-mcp-server",
+      "claim": "Otipi exposes a remote MCP server for AI agents.",
+      "source_url": "https://otipi.co.il/llms.txt",
+      "raw_snippet": "AI agents: remote MCP server at https://otipi.co.il/mcp (Streamable HTTP).",
+      "fetched_at": "2026-11-28T00:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md"
+      ]
+    },
+    {
+      "claim_id": "otipi-free-test-key",
+      "claim": "An Otipi test key is free and returns the generated code in the response.",
+      "source_url": "https://otipi.co.il/llms.txt",
+      "raw_snippet": "A test key (sk_test_) is free and returns the code in `test_code`.",
+      "fetched_at": "2026-11-28T00:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md"
+      ]
+    },
+    {
+      "claim_id": "otipi-recipient-format",
+      "claim": "Otipi accepts Israeli mobile numbers only, in E.164 form.",
+      "source_url": "https://otipi.co.il/llms-full.txt",
+      "raw_snippet": "Phone numbers are Israeli mobiles written as +9725XXXXXXXX.",
+      "fetched_at": "2026-11-28T00:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md"
+      ]
+    },
+    {
+      "claim_id": "otipi-success-signal",
+      "claim": "A message accepted by Otipi returns HTTP 202 with status queued.",
+      "source_url": "https://otipi.co.il/llms-full.txt",
+      "raw_snippet": "Returns 202 with { id, channel, to, status: \"queued\", mode, segments, created_at }.",
+      "fetched_at": "2026-11-28T00:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md"
+      ]
+    },
+    {
+      "claim_id": "otipi-dlr-webhooks",
+      "claim": "Otipi reports delivery through webhook events such as message.sent, message.delivered and message.failed.",
+      "source_url": "https://otipi.co.il/llms-full.txt",
+      "raw_snippet": "Events: message.sent, message.delivered, message.opened, message.failed, message.bounced.",
+      "fetched_at": "2026-11-28T00:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md"
+      ]
+    },
+    {
       "claim_id": "globalsms-api-types",
       "claim": "Global SMS offers a REST API (JSON and XML), a SOAP web service (WSDL) and an HTTP GET/POST interface.",
       "source_url": "https://www.globalsms.co.il/en/",
