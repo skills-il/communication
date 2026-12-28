@@ -91,6 +91,7 @@ python scripts/send_sms.py --estimate \
 | ActiveTrail | אוטומציות שיווק | REST | קמפייני SMS בתוך פלטפורמת השיווק שלה |
 | Global SMS (גלובל סמס) | עסקים ומפתחים, תעבורה בעברית | REST (JSON או XML), SOAP, HTTP GET/POST | חבילות מראש בשקלים, בלי מנוי; יחידת חיוב אחת עד 3 סגמנטים |
 | Otipi (אוטיפי) | מפתחים ואפליקציות שנבנו עם AI, OTP | REST JSON, OTP מנוהל (שליחה ובדיקה), hook של Send SMS ל-Supabase, שרת MCP | תוכניות חודשיות מפורסמות בשקלים, מ-49 ₪ ל-500 SMS; מפתח בדיקה חינמי |
+| Vibrate (ויברייט) | עסקים קטנים, מפתחים ואפליקציות שנבנו עם AI | REST JSON, webhook חתום לדוחות מסירה, שרת MCP | חבילות מראש מפורסמות בשקלים כולל מע"מ, מ-10 ₪ ל-100 הודעות, בלי מנוי ובלי תפוגה; יחידת חיוב אחת עד 256 תווים בכל שפה |
 | Twilio | אפליקציות גלובליות שמכוונות ל-+972 | REST | תעריף מפורסם לסגמנט, ראו למטה |
 | Vonage | אפליקציות מולטי-אזוריות | REST | תמחור לפי נפח |
 | Bird | רב-ערוצי | REST | תמחור לפי נפח |
@@ -162,6 +163,7 @@ def send_sms_inforu(to: str, message: str, sender: str) -> dict:
 | SMS4Free | `05XXXXXXXX`, `9725XXXXXXXX` או `+9725XXXXXXXX` | `status` גדול מ-0 (מספר הנמענים) |
 | 019 SMS | `5xxxxxxx` או `05xxxxxxx` | `status` 0 |
 | Otipi | E.164, `+972501234567` (ניידים ישראליים בלבד) | HTTP 202, `status` `queued` (ב-`/v1/otp/send`: HTTP 201) |
+| Vibrate | `05XXXXXXXX`, `9725XXXXXXXX` או `+9725XXXXXXXX` | HTTP 202 עם `runId` (התקבל לשליחה, עוד לא נמסר) |
 | Twilio | E.164, `+972541234567` | HTTP 201 |
 
 **ספק Twilio:** שירות Programmable Messaging סטנדרטי. לישראל יש כללים תפעוליים שבולעים תעבורה בשקט אם מתעלמים מהם, והם מפורטים במלכודות.
@@ -174,6 +176,7 @@ def send_sms_inforu(to: str, message: str, sender: str) -> dict:
 - אצל SMS4Free: תעבירו `returnUrl` ו-`usermsgid` בבקשת השליחה; SMS4Free שולחת אז POST בקידוד טופס עם `to`, `status` ו-`msgId` לכתובת הזו. סטטוסים נפוצים: 1 נמסר, 5 לא נמסר, 6 מספר כשר.
 - אצל 019 SMS: ראו את תיעוד ה-API המקושר למעלה.
 - אצל Otipi: תגדירו כתובת webhook בלוח הבקרה כדי לקבל אירועי `message.sent`, `message.delivered` ו-`message.failed`, או תשאלו את `GET /v1/messages/:id`.
+- אצל Vibrate: תגדירו כתובת webhook בלוח הבקרה כדי לקבל אירועי `sms.status` חתומים ב-HMAC-SHA256, או תשאלו את `GET /v1/sms/run/{runId}/delivery-status`.
 - אצל Twilio: webhook מסוג `StatusCallback` על ההודעה.
 
 ### שלב 6: הקשחת OTP
@@ -255,6 +258,8 @@ def send_sms_inforu(to: str, message: str, sender: str) -> dict:
 - מדריך Global SMS למפתחים על שליחת SMS בישראל: https://www.globalsms.co.il/en/sms-in-israel.html
 - סיכום ה-API של Otipi למפתחים ולסוכני AI: https://otipi.co.il/llms.txt
 - תיעוד ה-API המלא של Otipi: https://otipi.co.il/llms-full.txt
+- תיעוד ה-API של Vibrate למפתחים ולסוכני AI: https://www.vibrate.co.il/vibrate-api-skill.md
+- מחירון ה-SMS של Vibrate: https://www.vibrate.co.il/he/pricing
 - הנחיות Twilio לישראל: https://www.twilio.com/en-us/guidelines/il/sms
 - תמחור Twilio לישראל: https://www.twilio.com/en-us/sms/pricing/il
 - עדכון הרשאות geo של Twilio לקידומות ישראל ופלסטין: https://www.twilio.com/en-us/changelog/programmable-sms-geo-permissions-israel-and-palestine-prefix-update

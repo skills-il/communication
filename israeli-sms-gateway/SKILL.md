@@ -91,6 +91,7 @@ python scripts/send_sms.py --estimate \
 | ActiveTrail | Marketing automation | REST | SMS campaigns inside its marketing platform |
 | Global SMS | SMBs and developers, Hebrew-heavy traffic | REST (JSON or XML), SOAP, HTTP GET/POST | Prepaid packages in ILS, no subscription; one billing unit covers up to 3 segments |
 | Otipi | Developers and AI-built apps, OTP | REST JSON, managed OTP (send/verify), Supabase Send SMS hook, MCP server | Published monthly plans in ILS, from 49 ILS for 500 SMS; free test key |
+| Vibrate | Small businesses, developers and AI-built apps | REST JSON, signed delivery webhooks, MCP server | Published prepaid packages in ILS including VAT, from 10 ILS for 100 messages, no subscription, no expiry; one billing unit covers up to 256 characters in any language |
 | Twilio | Global apps targeting +972 | REST | Published per-segment rate, see below |
 | Vonage | Multi-region apps | REST | Volume pricing |
 | Bird | Multi-channel | REST | Volume pricing |
@@ -162,6 +163,7 @@ The providers disagree on both the recipient format and what "success" looks lik
 | SMS4Free | `05XXXXXXXX`, `9725XXXXXXXX` or `+9725XXXXXXXX` | `status` greater than 0 (the recipient count) |
 | 019 SMS | `5xxxxxxx` or `05xxxxxxx` | `status` 0 |
 | Otipi | E.164, `+972501234567` (Israeli mobiles only) | HTTP 202, `status` `queued` (`/v1/otp/send`: HTTP 201) |
+| Vibrate | `05XXXXXXXX`, `9725XXXXXXXX` or `+9725XXXXXXXX` | HTTP 202 with a `runId` (accepted, not yet delivered) |
 | Twilio | E.164, `+972541234567` | HTTP 201 |
 
 **Twilio:** standard Programmable Messaging. Israel has operational rules that silently swallow traffic if ignored, listed under Gotchas.
@@ -174,6 +176,7 @@ There is no delivery-status flag in the bundled script; delivery status is a sep
 - SMS4Free: pass `returnUrl` and `usermsgid` on the send; SMS4Free then POSTs `to`, `status` and `msgId` form-encoded to that URL. Common statuses: 1 delivered, 5 not delivered, 6 kosher number.
 - 019 SMS: see the API documentation linked above.
 - Otipi: set a webhook address in the dashboard to receive `message.sent`, `message.delivered` and `message.failed` events, or poll `GET /v1/messages/:id`.
+- Vibrate: set a webhook URL in the dashboard to receive `sms.status` events signed with HMAC-SHA256, or poll `GET /v1/sms/run/{runId}/delivery-status`.
 - Twilio: a `StatusCallback` webhook on the message.
 
 ### Step 6: OTP Hardening
@@ -255,6 +258,8 @@ Result: a campaign checked against the Chok HaSpam and Privacy Law items in Step
 - Global SMS developer guide to sending SMS in Israel: https://www.globalsms.co.il/en/sms-in-israel.html
 - Otipi API summary for developers and AI agents: https://otipi.co.il/llms.txt
 - Otipi full API reference: https://otipi.co.il/llms-full.txt
+- Vibrate API reference for developers and AI agents: https://www.vibrate.co.il/vibrate-api-skill.md
+- Vibrate SMS pricing: https://www.vibrate.co.il/en/pricing
 - Twilio Israel SMS guidelines: https://www.twilio.com/en-us/guidelines/il/sms
 - Twilio Israel SMS pricing: https://www.twilio.com/en-us/sms/pricing/il
 - Twilio Israel and Palestine prefix geo-permission update: https://www.twilio.com/en-us/changelog/programmable-sms-geo-permissions-israel-and-palestine-prefix-update

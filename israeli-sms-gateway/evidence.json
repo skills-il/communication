@@ -987,6 +987,94 @@
         "SKILL.md",
         "SKILL_HE.md"
       ]
+    },
+    {
+      "claim_id": "vibrate-prepaid-ils",
+      "claim": "Vibrate publishes prepaid SMS packages priced in Israeli shekels including VAT, the smallest being 100 messages for 10 ILS.",
+      "source_url": "https://www.vibrate.co.il/en/pricing",
+      "raw_snippet": "At Vibrate, prices start from 10 ILS for 100 messages",
+      "fetched_at": "2026-12-29T00:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md"
+      ]
+    },
+    {
+      "claim_id": "vibrate-prices-include-vat",
+      "claim": "Vibrate package prices include VAT and each package is a one-time payment.",
+      "source_url": "https://www.vibrate.co.il/en/pricing",
+      "raw_snippet": "Prices include VAT, and each package is a one-time payment.",
+      "fetched_at": "2026-12-29T00:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md"
+      ]
+    },
+    {
+      "claim_id": "vibrate-no-subscription-no-expiry",
+      "claim": "Vibrate SMS packages have no monthly subscription and unused messages do not expire.",
+      "source_url": "https://www.vibrate.co.il/en/pricing",
+      "raw_snippet": "There is no monthly subscription, no setup fee and no commitment, and unused messages never expire.",
+      "fetched_at": "2026-12-29T00:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md"
+      ]
+    },
+    {
+      "claim_id": "vibrate-billing-unit",
+      "claim": "On Vibrate one billing unit covers up to 256 characters, the same in Hebrew, Arabic and English.",
+      "source_url": "https://www.vibrate.co.il/en/pricing",
+      "raw_snippet": "One message is up to 256 characters, the same in Hebrew, Arabic and English",
+      "fetched_at": "2026-12-29T00:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md"
+      ]
+    },
+    {
+      "claim_id": "vibrate-recipient-format",
+      "claim": "Vibrate accepts Israeli numbers in local and international form.",
+      "source_url": "https://www.vibrate.co.il/vibrate-api-skill.md",
+      "raw_snippet": "Accepted input forms, all normalised server-side to E.164 digits without `+`: `0501234567`, `050-123-4567`, `972501234567`, `+972501234567`",
+      "fetched_at": "2026-12-29T00:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md"
+      ]
+    },
+    {
+      "claim_id": "vibrate-success-signal",
+      "claim": "Vibrate send endpoints return HTTP 202 once the batch is queued, which means accepted and not delivered.",
+      "source_url": "https://www.vibrate.co.il/vibrate-api-skill.md",
+      "raw_snippet": "All send endpoints return **`202 Accepted`** once the batch is queued. A 202 means \"accepted and billed\", NOT \"delivered\".",
+      "fetched_at": "2026-12-29T00:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md"
+      ]
+    },
+    {
+      "claim_id": "vibrate-dlr-webhook",
+      "claim": "Vibrate can POST a signed JSON event to an HTTPS endpoint on each message status change.",
+      "source_url": "https://www.vibrate.co.il/vibrate-api-skill.md",
+      "raw_snippet": "Vibrate POSTs a signed JSON event to your HTTPS endpoint each time a message's status changes",
+      "fetched_at": "2026-12-29T00:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md"
+      ]
+    },
+    {
+      "claim_id": "vibrate-mcp-server",
+      "claim": "Vibrate runs a remote MCP server.",
+      "source_url": "https://www.vibrate.co.il/vibrate-api-skill.md",
+      "raw_snippet": "Vibrate runs a remote **MCP (Model Context Protocol) server**",
+      "fetched_at": "2026-12-29T00:00:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md"
+      ]
     }
   ]
 }
