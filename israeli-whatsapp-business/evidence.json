@@ -2887,6 +2887,110 @@
         "SKILL_HE.md",
         "scripts/send_whatsapp.py"
       ]
+    },
+    {
+      "claim_id": "bekesher-meta-tech-provider",
+      "claim": "Bekesher states that it is a Tech Provider approved by Meta to connect businesses to the WhatsApp Business Platform.",
+      "source_url": "https://getbekesher.com/about",
+      "raw_snippet": "ספק טכנולוגי (Tech Provider) שמטא אישרה לחבר עסקים ל-WhatsApp Business Platform",
+      "fetched_at": "2027-01-02T10:23:00Z",
+      "appears_in": [
+        "references/bsp-selection.md"
+      ]
+    },
+    {
+      "claim_id": "bekesher-hebrew-interface",
+      "claim": "Bekesher's interface is in Hebrew and runs in the browser.",
+      "source_url": "https://getbekesher.com/about",
+      "raw_snippet": "המערכת בעברית ועובדת בדפדפן",
+      "fetched_at": "2027-01-02T10:23:00Z",
+      "appears_in": [
+        "references/bsp-selection.md"
+      ]
+    },
+    {
+      "claim_id": "bekesher-shared-inbox",
+      "claim": "Customer replies are answered by the business's own agents from a shared inbox in Bekesher.",
+      "source_url": "https://getbekesher.com/about",
+      "raw_snippet": "הנציגים שלכם, מהתיבה המשותפת בבקשר",
+      "fetched_at": "2027-01-02T10:23:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/bsp-selection.md"
+      ]
+    },
+    {
+      "claim_id": "bekesher-lead-statuses",
+      "claim": "Bekesher has a leads screen where the team marks each lead, and the marks are readable through its API.",
+      "source_url": "https://app.shemtovmarketing.com/openapi.json",
+      "raw_snippet": "What your team marked on the leads screen",
+      "fetched_at": "2027-01-02T10:23:00Z",
+      "appears_in": [
+        "references/bsp-selection.md"
+      ]
+    },
+    {
+      "claim_id": "bekesher-campaigns-to-a-list",
+      "claim": "Bekesher sends to a whole list from templates that Meta approves.",
+      "source_url": "https://getbekesher.com/about",
+      "raw_snippet": "שליחה לכל הרשימה מתבניות שמטא מאשרת",
+      "fetched_at": "2027-01-02T10:23:00Z",
+      "appears_in": [
+        "SKILL.md",
+        "SKILL_HE.md",
+        "references/bsp-selection.md"
+      ]
+    },
+    {
+      "claim_id": "bekesher-opt-out-list-per-channel",
+      "claim": "Bekesher keeps an opt-out list for each channel.",
+      "source_url": "https://getbekesher.com/about",
+      "raw_snippet": "רשימת הסרות לכל ערוץ",
+      "fetched_at": "2027-01-02T10:23:00Z",
+      "appears_in": [
+        "references/bsp-selection.md"
+      ]
+    },
+    {
+      "claim_id": "bekesher-business-own-number",
+      "claim": "Messages go out from the business's own WhatsApp number, which is connected to Bekesher.",
+      "source_url": "https://getbekesher.com/about",
+      "raw_snippet": "מחברים את המספר העסקי של הארגון",
+      "fetched_at": "2027-01-02T10:23:00Z",
+      "appears_in": [
+        "references/bsp-selection.md"
+      ]
+    },
+    {
+      "claim_id": "bekesher-meta-rates-apply",
+      "claim": "Meta charges for every delivered WhatsApp message at its official rate, on top of Bekesher's own price.",
+      "source_url": "https://getbekesher.com/about",
+      "raw_snippet": "מטא גובה על כל הודעת וואטסאפ שנמסרה, לפי התעריף הרשמי שלה",
+      "fetched_at": "2027-01-02T10:23:00Z",
+      "appears_in": [
+        "references/bsp-selection.md"
+      ]
+    },
+    {
+      "claim_id": "bekesher-no-direct-send-endpoint",
+      "claim": "Bekesher's API has no endpoint that sends a message directly; an event starts a journey (automation) that sends it.",
+      "source_url": "https://app.shemtovmarketing.com/openapi.json",
+      "raw_snippet": "There is no endpoint that sends a message directly",
+      "fetched_at": "2027-01-02T10:23:00Z",
+      "appears_in": [
+        "references/bsp-selection.md"
+      ]
+    },
+    {
+      "claim_id": "bekesher-accounts-after-intro-call",
+      "claim": "Bekesher has no self-service signup: a proposal is sent after an intro call.",
+      "source_url": "https://getbekesher.com/about",
+      "raw_snippet": "אחרי שיחת היכרות שולחים הצעה מסודרת",
+      "fetched_at": "2027-01-02T10:23:00Z",
+      "appears_in": [
+        "references/bsp-selection.md"
+      ]
     }
   ]
 }
