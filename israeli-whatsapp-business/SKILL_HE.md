@@ -23,7 +23,7 @@ compatibility: Requires Meta Business Account and WhatsApp Business API access. 
 תוודאו שלמשתמש יש:
 1. חשבון Meta Business (`business.facebook.com`)
 2. חשבון WhatsApp Business שמקושר אליו. מאז שינוי מבנה החשבונות (שהתחיל ב-23 בספטמבר 2026 והגיע לכל העסקים עד אמצע אוקטובר 2026) מטא מפצלת אותו ל**חשבון WhatsApp** (מספר הטלפון, הפרופיל והקטלוג, תמיד בבעלות העסק) ול**חשבון Messaging** (תבניות, חיוב ומנויי webhook, אחד לכל שותף). מזהי WABA קיימים משמשים עכשיו כמזהי חשבון Messaging, והמזהים, ה-endpoints והטוקנים הקיימים ממשיכים לעבוד (`references/platform-2026.md` חלק 8).
-3. מספר טלפון רשום עם קידומת ישראלית (972+), או דרך ה-Cloud API הרשמי של Meta או דרך BSP (Business Solution Provider). דוגמאות ל-BSPs שמציעים גישה ל-WhatsApp Business Platform: 360dialog, MessageBird/Bird, Twilio, Infobip, Vonage, Gupshup, AiSensy, Sinch. תבדקו שה-BSP שבחרתם משרת חשבונות ישראליים ויכול להוציא חשבונית מקומית
+3. מספר טלפון רשום עם קידומת ישראלית (972+), או דרך ה-Cloud API הרשמי של Meta או דרך BSP (Business Solution Provider). דוגמאות ל-BSPs שמציעים גישה ל-WhatsApp Business Platform: 360dialog, MessageBird/Bird, Twilio, Infobip, Vonage, Gupshup, AiSensy, Sinch. תבדקו שה-BSP שבחרתם משרת חשבונות ישראליים ויכול להוציא חשבונית מקומית. לתיבת שיחות משותפת או לקמפיינים שאנשי השיווק מנהלים בעצמם, אפשר לשקול מערכת ישראלית כמו בקשר (ראו `references/bsp-selection.md`)
 4. Access Token של System User עם ההרשאות `business_management`, `whatsapp_business_messaging` ו-`whatsapp_business_management`
 
 בדיקה מהירה: קריאת `GET https://graph.facebook.com/v26.0/{phone_number_id}` עם `Authorization: Bearer <token>` צריכה להחזיר את המספר. גרסה v26.0 היא הגרסה האחרונה של Graph API; תבדקו את ה-changelog של Graph API לפני שמקבעים גרסה אחרת.
